@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: 'DM Sans', 'Satoshi', sans-serif;
+    @apply bg-slate-50 text-slate-800 dark:bg-[#060d1f] dark:text-slate-100;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Sora', 'Clash Display', sans-serif;
+    font-weight: 700;
+  }
+
+  .font-hindi, .font-hindi * {
+    font-family: 'Noto Sans Devanagari', sans-serif !important;
+  }
+}
+
+@layer components {
+
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+  .btn-navy {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-white
+           bg-navy-600 hover:bg-navy-700 active:scale-[0.97]
+           transition-all duration-200 shadow-navy
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-navy-900
+           bg-gold-500 hover:bg-gold-400 active:scale-[0.97]
+           transition-all duration-200 shadow-gold
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-white
+           bg-brand-500 hover:bg-brand-600 active:scale-[0.97]
+           transition-all duration-200 shadow-brand
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium
+           text-slate-600 dark:text-slate-400
+           hover:bg-slate-100 dark:hover:bg-slate-800
+           active:scale-[0.97] transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold
+           border-2 border-white/30 text-white backdrop-blur
+           hover:bg-white/10 active:scale-[0.97]
+           transition-all duration-200;
+  }
+
+  /* ── Cards ────────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl
+           border border-slate-200/80 dark:border-slate-800
+           shadow-glass;
+  }
+
+  .card-navy {
+    @apply bg-navy-600 dark:bg-navy-700 rounded-2xl
+           border border-navy-500 shadow-navy;
+  }
+
+  /* ── Form inputs ──────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-white dark:bg-slate-800
+           border border-slate-200 dark:border-slate-700
+           text-slate-800 dark:text-slate-100
+           placeholder-slate-400 dark:placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-brand-400 dark:focus:ring-brand-500
+           focus:border-transparent transition-all duration-200 text-sm;
+  }
+
+  .input-error {
+    @apply border-red-400 dark:border-red-500 focus:ring-red-400;
+  }
+
+  /* ── Badges ───────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-new {
+    @apply badge bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300;
+  }
+
+  /* ── Anonymity banner ─────────────────────────────────────────────────── */
+  .anon-banner {
+    @apply flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold
+           bg-emerald-50 dark:bg-emerald-900/20
+           text-emerald-700 dark:text-emerald-400
+           border border-emerald-200 dark:border-emerald-800;
+  }
+
+  /* ── Skeleton loader ──────────────────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse;
+  }
+
+  /* ── Section padding ──────────────────────────────────────────────────── */
+  .section { @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .section-sm { @apply max-w-2xl mx-auto px-4 sm:px-6; }
+  .section-md { @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  /* ── Page animation ───────────────────────────────────────────────────── */
+  .page-enter { animation: fadeUp 0.45s ease both; }
+  .s1 { animation-delay: 0.05s; }
+  .s2 { animation-delay: 0.10s; }
+  .s3 { animation-delay: 0.15s; }
+  .s4 { animation-delay: 0.20s; }
+  .s5 { animation-delay: 0.25s; }
+  .s6 { animation-delay: 0.30s; }
+
+  /* ── Cooldown timer ring ──────────────────────────────────────────────── */
+  .timer-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-700 rounded-full; }
+
+/* ── Selection ──────────────────────────────────────────────────────────────── */
+::selection { @apply bg-gold-200 text-navy-900; }
+
+/* ── Focus ring ─────────────────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid #1563ea; outline-offset: 2px; }
+
+/* ── Mobile overscroll ──────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  body { overscroll-behavior-y: contain; }
+}
+
+/* ── Print ──────────────────────────────────────────────────────────────────── */
+@media print { .no-print { display: none !important; } }
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

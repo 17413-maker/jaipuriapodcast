@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaipuriapodcast.web.app/sitemap.xml

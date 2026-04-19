@@ -1,0 +1,56 @@
+// firestore.rules
+// Deploy with: firebase deploy --only firestore:rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Complaints ──────────────────────────────────────────────────────────
+    // Anyone can create a complaint (student submission)
+    // Only authenticated admins can read all / update / delete
+    match /complaints/{id} {
+      allow create: if
+        request.resource.data.keys().hasAll(['code','category','severity','description','status','createdAt']) &&
+        request.resource.data.description.size() >= 100 &&
+        request.resource.data.description.size() <= 2000 &&
+        request.resource.data.status == 'pending';
+
+      // Students can read their own complaint by code (handled client-side, or via Cloud Function)
+      allow read: if request.auth != null; // Admin reads
+
+      // Students can add replies (anonymous — no auth required)
+      allow update: if
+        // Only allow adding replies, not changing status/notes
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replies','updatedAt']) &&
+        request.resource.data.replies.size() <= 100;
+
+      // Full update for authenticated admins
+      allow update: if request.auth != null;
+      allow delete: if false; // Never delete complaints
+    }
+
+    // ── Rate limits ──────────────────────────────────────────────────────────
+    match /rateLimits/{deviceId} {
+      allow read, write: if true; // Device manages its own rate limit record
+    }
+
+    // ── Polls ────────────────────────────────────────────────────────────────
+    match /polls/{pollId} {
+      allow read: if true;
+      allow write: if true; // Anonymous votes allowed
+    }
+
+    // ── Audit log ────────────────────────────────────────────────────────────
+    match /auditLog/{id} {
+      allow create: if true; // System can write
+      allow read: if request.auth != null;
+      allow update, delete: if false; // Immutable
+    }
+
+    // ── Settings ─────────────────────────────────────────────────────────────
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

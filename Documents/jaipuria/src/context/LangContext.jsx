@@ -1,0 +1,135 @@
+import { createContext, useContext, useState } from 'react'
+
+const T = {
+  en: {
+    siteName: 'Jaipuria Podcast', tagline: 'The Student Voice Portal',
+    home: 'Home', submit: 'Submit Complaint', checkStatus: 'Check Status',
+    polls: 'Polls', guidelines: 'Guidelines', adminLogin: 'Admin',
+    heroTitle: 'Your Voice. Your School. Your Change.',
+    heroSub: 'Submit complaints 100% anonymously. Every voice is heard, every issue is resolved.',
+    submitBtn: 'Submit Anonymous Complaint', checkBtn: 'Check My Complaint',
+    anonymousBadge: '🔒 100% Anonymous — We cannot trace this to you',
+    anonymousFull: 'We collect zero identifying information. No name, no roll number, no IP address, no device fingerprint. Only the content you write is saved.',
+    howWorks: 'How It Works',
+    step1: 'Fill the Form', step1d: 'Describe your concern honestly. No personal info needed.',
+    step2: 'Get Your Code', step2d: 'Receive a unique code like JP-4821AX to track your complaint.',
+    step3: 'We Act', step3d: 'Admin reviews, investigates, and takes action.',
+    step4: 'Check Updates', step4d: 'Use your code anytime to see replies and status.',
+    whyTrust: 'Built for Trust',
+    t1: 'Zero Identity Collected', t1d: 'No login, no email, no roll number. Ever.',
+    t2: 'Firebase Secured', t2d: 'Encrypted cloud storage with Google Firebase.',
+    t3: 'AI Spam Protection', t3d: 'AI filters out fake and abusive submissions.',
+    t4: 'Two-Way Chat', t4d: 'Reply anonymously using just your code.',
+    formTitle: 'Submit Your Complaint', formSub: 'Everything is anonymous. Fields marked * are required.',
+    category: 'Category *', severity: 'Severity Level *',
+    description: 'Describe Your Complaint *',
+    descPlaceholder: 'Please describe your concern in detail. Include what happened, when, where, and who was involved (minimum 100 characters).',
+    related: 'Related To (Optional)', relatedPlaceholder: 'e.g. Class 10-B, Mr. Sharma, Science Lab, Bus Route 4',
+    attachFiles: 'Attach Evidence (Optional)', attachInfo: 'Images, videos, screenshots, audio, PDF — max 10MB total',
+    submitComplaint: 'Submit Anonymously', submitting: 'Submitting...',
+    charCount: 'characters', wordCount: 'words', minChars: 'minimum 100 characters',
+    successTitle: 'Complaint Submitted! 🎉',
+    successMsg: 'Your complaint has been received and is now in the review queue. Save your code to track updates.',
+    yourCode: 'Your Tracking Code', codeWarning: '⚠️ Screenshot or note this code — it cannot be recovered later.',
+    copyCode: 'Copy Code', copied: 'Copied!',
+    checkStatusNow: 'Track My Complaint', goHome: 'Back to Home',
+    statusTitle: 'Track Your Complaint', enterCode: 'Enter Tracking Code',
+    codePlaceholder: 'e.g. JP-4821AX', checkNow: 'Check Status', notFound: 'No complaint found with this code. Please check and try again.',
+    submittedOn: 'Submitted', category_label: 'Category', relatedTo: 'Related To',
+    adminReply: '🏫 School Response', yourReply: 'Your Message (Anonymous)',
+    typeMsg: 'Type your message...', send: 'Send', sending: 'Sending...',
+    noReplies: 'No messages yet. Check back soon.',
+    pollsTitle: 'Anonymous School Polls', pollsSub: 'Help improve your school. Completely anonymous.',
+    yes: 'Yes ✓', no: 'No ✗', rate: 'Rate 1–5', voted: 'Thanks for voting!',
+    totalVotes: 'votes', avgRating: 'avg',
+    guidelinesTitle: 'Complaint Guidelines', doTitle: "Do's", dontTitle: "Don'ts",
+    adminTitle: 'Staff Login', email: 'Email', password: 'Password',
+    signIn: 'Sign In', signingIn: 'Signing in...', loginErr: 'Invalid credentials.',
+    dashboard: 'Dashboard', complaints: 'Complaints', analytics: 'Analytics',
+    moderation: 'Moderation', users: 'Users', audit: 'Audit Log', logout: 'Logout',
+    total: 'Total', pending: 'Pending', resolved: 'Resolved', urgent: 'Urgent',
+    approve: 'Approve', spam: 'Mark Spam', exportCSV: 'Export CSV',
+    search: 'Search...', filter: 'Filter', assign: 'Assign', addNote: 'Add Note',
+    noComplaints: 'No complaints found.', loading: 'Loading...', darkMode: 'Dark', lightMode: 'Light',
+    lang: 'हिंदी', rateLimitDaily: 'Daily limit reached (3 complaints/day). Resets at midnight.',
+    rateLimitCooldown: 'Please wait before submitting again.',
+    duplicateWarning: 'This looks similar to an existing complaint. Check its status first.',
+    spamDetected: 'Your complaint was flagged. Please write a clear, genuine description.',
+    vagueTip: 'Tip: Add more specific details to help us understand and resolve your complaint faster.',
+  },
+  hi: {
+    siteName: 'जयपुरिया पॉडकास्ट', tagline: 'छात्र आवाज़ पोर्टल',
+    home: 'होम', submit: 'शिकायत दर्ज करें', checkStatus: 'स्थिति जांचें',
+    polls: 'सर्वेक्षण', guidelines: 'दिशानिर्देश', adminLogin: 'एडमिन',
+    heroTitle: 'आपकी आवाज़। आपका स्कूल। आपका बदलाव।',
+    heroSub: '100% गुमनाम रूप से शिकायतें दर्ज करें। हर आवाज़ सुनी जाती है।',
+    submitBtn: 'गुमनाम शिकायत दर्ज करें', checkBtn: 'अपनी शिकायत जांचें',
+    anonymousBadge: '🔒 100% गुमनाम — हम आपको पहचान नहीं सकते',
+    anonymousFull: 'हम कोई पहचान-योग्य जानकारी नहीं लेते। कोई नाम, रोल नंबर, IP पता या डिवाइस फिंगरप्रिंट नहीं।',
+    howWorks: 'यह कैसे काम करता है',
+    step1: 'फ़ॉर्म भरें', step1d: 'ईमानदारी से अपनी समस्या बताएं।',
+    step2: 'कोड पाएं', step2d: 'JP-4821AX जैसा अनोखा कोड मिलता है।',
+    step3: 'हम कार्रवाई करते हैं', step3d: 'एडमिन समीक्षा और जांच करता है।',
+    step4: 'अपडेट देखें', step4d: 'कोड से कभी भी स्थिति और जवाब देखें।',
+    whyTrust: 'विश्वास के लिए बनाया गया',
+    t1: 'शून्य पहचान', t1d: 'कोई लॉगिन, ईमेल, रोल नंबर नहीं।',
+    t2: 'फायरबेस सुरक्षित', t2d: 'एन्क्रिप्टेड क्लाउड स्टोरेज।',
+    t3: 'AI स्पैम सुरक्षा', t3d: 'AI नकली शिकायतें फ़िल्टर करता है।',
+    t4: 'दो-तरफा चैट', t4d: 'कोड से गुमनाम जवाब दें।',
+    formTitle: 'अपनी शिकायत दर्ज करें', formSub: 'सब कुछ गुमनाम है। * वाले फ़ील्ड आवश्यक हैं।',
+    category: 'श्रेणी *', severity: 'गंभीरता *',
+    description: 'विवरण *',
+    descPlaceholder: 'अपनी समस्या विस्तार से बताएं। क्या हुआ, कब, कहाँ और कौन शामिल था। (न्यूनतम 100 अक्षर)',
+    related: 'संबंधित (वैकल्पिक)', relatedPlaceholder: 'जैसे: कक्षा 10-B, श्री शर्मा, विज्ञान लैब',
+    attachFiles: 'साक्ष्य संलग्न करें (वैकल्पिक)', attachInfo: 'चित्र, वीडियो, ऑडियो, PDF — अधिकतम 10MB',
+    submitComplaint: 'गुमनाम रूप से दर्ज करें', submitting: 'दर्ज हो रहा है...',
+    charCount: 'अक्षर', wordCount: 'शब्द', minChars: 'न्यूनतम 100 अक्षर',
+    successTitle: 'शिकायत दर्ज हुई! 🎉',
+    successMsg: 'आपकी शिकायत प्राप्त हो गई है। अपडेट के लिए कोड सेव करें।',
+    yourCode: 'आपका ट्रैकिंग कोड', codeWarning: '⚠️ यह कोड अभी नोट करें — बाद में नहीं मिलेगा।',
+    copyCode: 'कोड कॉपी करें', copied: 'कॉपी हुआ!',
+    checkStatusNow: 'शिकायत ट्रैक करें', goHome: 'होम पर जाएं',
+    statusTitle: 'शिकायत की स्थिति जांचें', enterCode: 'ट्रैकिंग कोड दर्ज करें',
+    codePlaceholder: 'जैसे: JP-4821AX', checkNow: 'स्थिति जांचें', notFound: 'इस कोड से कोई शिकायत नहीं मिली।',
+    submittedOn: 'दर्ज तिथि', category_label: 'श्रेणी', relatedTo: 'संबंधित',
+    adminReply: '🏫 स्कूल का जवाब', yourReply: 'आपका संदेश (गुमनाम)',
+    typeMsg: 'संदेश लिखें...', send: 'भेजें', sending: 'भेज रहे हैं...',
+    noReplies: 'अभी कोई संदेश नहीं। जल्द देखें।',
+    pollsTitle: 'गुमनाम स्कूल सर्वेक्षण', pollsSub: 'अपने स्कूल को बेहतर बनाने में मदद करें।',
+    yes: 'हाँ ✓', no: 'नहीं ✗', rate: '1-5 रेटिंग', voted: 'वोट के लिए धन्यवाद!',
+    totalVotes: 'वोट', avgRating: 'औसत',
+    guidelinesTitle: 'शिकायत दिशानिर्देश', doTitle: 'करें', dontTitle: 'न करें',
+    adminTitle: 'स्टाफ लॉगिन', email: 'ईमेल', password: 'पासवर्ड',
+    signIn: 'साइन इन', signingIn: 'साइन इन हो रहे हैं...', loginErr: 'अमान्य क्रेडेंशियल।',
+    dashboard: 'डैशबोर्ड', complaints: 'शिकायतें', analytics: 'विश्लेषण',
+    moderation: 'मॉडरेशन', users: 'उपयोगकर्ता', audit: 'ऑडिट लॉग', logout: 'लॉगआउट',
+    total: 'कुल', pending: 'लंबित', resolved: 'हल किया', urgent: 'अत्यावश्यक',
+    approve: 'स्वीकृत', spam: 'स्पैम', exportCSV: 'CSV निर्यात',
+    search: 'खोजें...', filter: 'फ़िल्टर', assign: 'असाइन', addNote: 'नोट जोड़ें',
+    noComplaints: 'कोई शिकायत नहीं मिली।', loading: 'लोड हो रहा है...', darkMode: 'डार्क', lightMode: 'लाइट',
+    lang: 'English', rateLimitDaily: 'दैनिक सीमा पहुंच गई (3 शिकायत/दिन)।',
+    rateLimitCooldown: 'कृपया दोबारा सबमिट करने से पहले प्रतीक्षा करें।',
+    duplicateWarning: 'यह किसी मौजूदा शिकायत से मिलती-जुलती लगती है।',
+    spamDetected: 'आपकी शिकायत फ़्लैग हुई। कृपया स्पष्ट विवरण लिखें।',
+    vagueTip: 'सुझाव: अधिक विवरण जोड़ें ताकि हम जल्दी मदद कर सकें।',
+  }
+}
+
+const LangContext = createContext(null)
+
+export function LangProvider({ children }) {
+  const [lang, setLang] = useState(() => localStorage.getItem('jp_lang') || 'en')
+  const t = k => T[lang][k] ?? T.en[k] ?? k
+  const toggle = () => {
+    const next = lang === 'en' ? 'hi' : 'en'
+    setLang(next)
+    localStorage.setItem('jp_lang', next)
+  }
+  return (
+    <LangContext.Provider value={{ lang, t, toggle, isHindi: lang === 'hi' }}>
+      <div className={lang === 'hi' ? 'font-hindi' : ''}>{children}</div>
+    </LangContext.Provider>
+  )
+}
+
+export const useLang = () => useContext(LangContext)
